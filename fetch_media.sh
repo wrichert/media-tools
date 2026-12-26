@@ -1,54 +1,7 @@
 #!/usr/bin/env bash
 #
-# fetch_media.sh
-#
-# Organize photos and videos into date-based directories using ExifTool.
-#
-# Usage
-# -----
-#   ./fetch_media.sh [--dry-run] [PATH_OR_GLOB]...
-#
-# Examples
-# --------
-#   ./fetch_media.sh '/media/nikon/DCIM/*'
-#   ./fetch_media.sh --dry-run '/media/nikon/DCIM/*'
-#   ./fetch_media.sh /media/nikon/DCIM/100NIKON
-#
-# With no arguments, the script defaults to '/media/nikon/DCIM/*'.
-# Each argument may be a directory or a glob pattern; multiple arguments
-# and newline-separated patterns in a single argument are accepted.
-#
-# Requirements
-# ------------
-#   - bash
-#   - exiftool (https://exiftool.org/)
-#     macOS:         brew install exiftool
-#     Debian/Ubuntu: sudo apt install libimage-exiftool-perl
-#
-# What it does
-# ------------
-# For each matching directory, files ending in mpg, mts, avi, jpg, jpeg, mov
-# and mp4 are renamed into date-based subdirectories based on the CreateDate
-# metadata field, falling back to FileModifyDate when CreateDate is missing.
-# Companion files *.mp4.thm and *.mp4.tnl are treated as mp4 and jpg, and
-# *.m4v files are treated as mp4.
-#
-# WARNING
-# -------
-# This script renames and moves your files IN PLACE. Back up your media before
-# running it, and use --dry-run first to preview the exact exiftool commands
-# that would run without changing any files.
-#
-# Options
-# -------
-#   -n, --dry-run   Print the exiftool commands instead of running them.
-#                   Files are not moved, so commands for both CreateDate and
-#                   FileModifyDate may be shown for the same files.
-#   -h, --help      Show this help text and exit.
-#
-# License
-# -------
-# MIT License. See the LICENSE file in this repository.
+# fetch_media.sh — organize photos and videos into date-based directories.
+# See README.md for requirements, usage, and license.
 
 set -u
 shopt -s nullglob
@@ -59,7 +12,20 @@ SOURCES=()
 PATHS=()
 
 usage() {
-    awk 'NR <= 2 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"
+    cat <<'EOF'
+Usage: ./fetch_media.sh [--dry-run] [PATH_OR_GLOB]...
+
+Renames and moves media files in place using ExifTool metadata.
+
+Options:
+  -n, --dry-run   Print the exiftool commands instead of running them.
+                  Files are not moved, so commands for both CreateDate and
+                  FileModifyDate may be shown for the same files.
+  -h, --help      Show this help text and exit.
+
+With no arguments, the script defaults to '/media/nikon/DCIM/*'.
+Requires exiftool (https://exiftool.org/). See README.md for details.
+EOF
 }
 
 while (($# > 0)); do
