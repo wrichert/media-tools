@@ -64,6 +64,83 @@ and `FileModifyDate` may be shown for the same files.
 - `-n`, `--dry-run` — Print the `exiftool` commands instead of running them.
 - `-h`, `--help` — Show help and exit.
 
-### License
+## `copy_panasonic_videos.sh`
+
+Copy Panasonic AVCHD `.mts` clips from an SD card into the current directory,
+naming each copy with the source file's modification timestamp.
+
+### Requirements
+
+- `bash`
+- `cp` and `date` (uses `date -r FILE`, which works on both GNU and BSD/macOS
+  `date` when the option comes before the format string)
+
+### Usage
+
+```sh
+./copy_panasonic_videos.sh [SD_STREAM_DIR] [PREFIX]
+```
+
+Defaults:
+
+- `SD_STREAM_DIR`: `/media/CAM_SD/PRIVATE/AVCHD/BDMV/STREAM/`
+- `PREFIX`: `Familie_`
+
+Examples:
+
+```sh
+./copy_panasonic_videos.sh
+./copy_panasonic_videos.sh /path/to/AVCHD/BDMV/STREAM/ holiday_
+```
+
+Files are copied into the current directory as `<PREFIX>YYYY-MM-DD_HH-MM-SS.mts`.
+`cp -via` is used, so existing files are not overwritten without confirmation.
+
+## `sync-bilder-wd.sh`
+
+Sync a photo directory to another location with `rsync`.
+
+### Requirements
+
+- `bash`
+- `rsync`
+
+### Usage
+
+```sh
+./sync-bilder-wd.sh DEST
+./sync-bilder-wd.sh [SOURCE] DEST
+```
+
+With one argument, `SOURCE` defaults to `~/Bilder/`.
+
+Example:
+
+```sh
+./sync-bilder-wd.sh /media/DRIVE_ID/photos/Bilder
+```
+
+## `find_duplicates.sh`
+
+Search recursively from the current directory for files named `x.y` and
+`x-1.y` that have the same size. This is useful for spotting files that ended
+up with a collision suffix (for example `..._P0000001-1.jpg` next to
+`..._P0000001.jpg`).
+
+### Requirements
+
+- `zsh`
+- macOS/BSD `stat` (uses `stat -f "%z"`)
+
+### Usage
+
+```sh
+cd /path/to/media
+/path/to/media-tools/find_duplicates.sh
+```
+
+The script only reports matches; it does not delete or modify files.
+
+## License
 
 MIT — see [LICENSE](LICENSE).
